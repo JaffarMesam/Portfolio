@@ -16,12 +16,13 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export function Skills({ skills }: { skills?: Skill[] }) {
+  const [active, setActive] = useState<string>("all");
+
   if (!skills || skills.length === 0) return null;
 
   const categories = Array.from(
     new Set(skills.map((s) => s.category).filter(Boolean))
   );
-  const [active, setActive] = useState<string>("all");
 
   const filtered =
     active === "all" ? skills : skills.filter((s) => s.category === active);
